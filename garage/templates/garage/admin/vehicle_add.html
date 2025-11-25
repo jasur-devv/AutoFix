@@ -1,0 +1,13 @@
+{% extends "garage/admin/base_admin.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Add New Vehicle</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success" type="submit">Save</button>
+        <a href="{% url 'vehicle_list_html' %}" class="btn btn-secondary">Back</a>
+    </form>
+</div>
+{% endblock %}

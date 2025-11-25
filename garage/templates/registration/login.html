@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - AutoFix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === Общие стили === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #343a40, #495057, #6c757d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 40px;
+            width: 340px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.8s ease;
+        }
+        .title {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #fff;
+            font-weight: 600;
+        }
+        .form .input-group {
+            margin-bottom: 15px;
+        }
+        .form label {
+            font-size: 0.9rem;
+            color: #f1f1f1;
+        }
+        .form input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            outline: none;
+            border-radius: 6px;
+            margin-top: 5px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+        .form input::placeholder {
+            color: #ddd;
+        }
+        .forgot {
+            text-align: right;
+            margin-top: 5px;
+        }
+        .forgot a {
+            color: #ffc107;
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+        .forgot a:hover {
+            text-decoration: underline;
+        }
+        .sign {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background-color: #ffc107;
+            color: #212529;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+        .sign:hover {
+            background-color: #e0a800;
+        }
+
+        /* Social login */
+        .social-message {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0 10px;
+        }
+        .social-message .line {
+            flex: 1;
+            height: 1px;
+            background-color: #ccc;
+            opacity: 0.5;
+        }
+        .social-message .message {
+            margin: 0 10px;
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .social-icons .icon {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 50%;
+            padding: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .social-icons .icon:hover {
+            background: #ffc107;
+            transform: scale(1.1);
+        }
+
+        .signup {
+            text-align: center;
+            margin-top: 15px;
+            color: #ccc;
+        }
+        .signup a {
+            color: #ffc107;
+            text-decoration: none;
+        }
+        .signup a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<div class="form-container fade-in">
+    <p class="title">Login</p>
+    <form method="post" class="form">
+        {% csrf_token %}
+        <div class="input-group">
+            <label for="id_username">Username</label>
+            <input type="text" name="username" id="id_username" placeholder="Enter username" value="{{ form.username.value|default:'' }}">
+        </div>
+        <div class="input-group">
+            <label for="id_password">Password</label>
+            <input type="password" name="password" id="id_password" placeholder="Enter password">
+            <div class="forgot">
+                <a href="#">Forgot Password?</a>
+            </div>
+        </div>
+        <button type="submit" class="sign">Login</button>
+    </form>
+
+    <div class="social-message">
+        <div class="line"></div>
+        <p class="message">Login with social accounts</p>
+        <div class="line"></div>
+    </div>
+
+    <div class="social-icons">
+        <button aria-label="Log in with Google" class="icon">
+            <i class="fab fa-google"></i>
+        </button>
+    </div>
+
+    <p class="signup">Don't have an account? <a href="#">Sign up</a></p>
+</div>
+</body>
+</html>
